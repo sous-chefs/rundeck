@@ -5,6 +5,15 @@ This file is used to list changes made in each version of the Rundeck cookbook.
 Standardise files with files in sous-chefs/repo-management
 Standardise files with files in sous-chefs/repo-management
 
+## [8.2.1](https://github.com/sous-chefs/rundeck/compare/v8.2.0...v8.2.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* configure H2 and Log4j for Rundeck 5 ([d451f5e](https://github.com/sous-chefs/rundeck/commit/d451f5e41af6c81f29d6c12edc180b8446a78679))
+* provide a systemd fallback for legacy Rundeck packages ([be716f6](https://github.com/sous-chefs/rundeck/commit/be716f6d81b248aadfd083f0d974f16bca289b18))
+* select compatible Java and CLI versions for Rundeck ([e1de3a3](https://github.com/sous-chefs/rundeck/commit/e1de3a3f0b1a3fc42abcb60f618caf506f84caf0))
+
 ## [8.2.0](https://github.com/sous-chefs/rundeck/compare/v8.1.11...v8.2.0) (2026-08-16)
 
 
