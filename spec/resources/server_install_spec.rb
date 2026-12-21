@@ -28,6 +28,24 @@ describe 'rundeck_server_install - RedHat' do
       )
     end
 
+    it 'keeps the CLI compatible with Java 8' do
+      expect(chef_run.rundeck_dependencies('default').java_version).to eq('8')
+      expect(chef_run.rundeck_cli('cli').version).to eq('1.4.3-1')
+    end
+
+    context 'with Rundeck 5' do
+      recipe do
+        rundeck_server_install 'modern' do
+          version '5.20.1.20260518-1'
+        end
+      end
+
+      it 'uses Java 17 with the current CLI' do
+        expect(chef_run.rundeck_dependencies('default').java_version).to eq('17')
+        expect(chef_run.rundeck_cli('cli').version).to be_nil
+      end
+    end
+
     it 'starts rundeckd service' do
       is_expected.to enable_service('rundeckd')
       is_expected.to start_service('rundeckd')

@@ -20,6 +20,7 @@ unified_mode true
 
 include RundeckCookbook::Helpers
 
+property :version, String
 property :basedir, String, default: '/var/lib/rundeck'
 property :url, String, default: 'http://localhost:4440'
 property :rundeckgroup, String, default: 'rundeck'
@@ -28,6 +29,7 @@ property :admin_password, String, default: 'admin', sensitive: true
 
 action :install do
   package 'rundeck-cli' do
+    version new_resource.version if new_resource.version
     action :install
   end
 

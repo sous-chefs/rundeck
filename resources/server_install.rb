@@ -99,7 +99,10 @@ property :version, String, default: '3.4.10.20220118-1'
 property :webcontext, String, default: '/'
 
 action :install do
-  rundeck_dependencies 'default'
+  legacy_java = Gem::Version.new(new_resource.version) < Gem::Version.new('5.0')
+  rundeck_dependencies 'default' do
+    java_version legacy_java ? '8' : '17'
+  end
 
   rundeck_repository 'public' do
     only_if { new_resource.setup_repo }
@@ -387,6 +390,8 @@ action :install do
   end
 
   rundeck_cli 'cli' do
+    # CLI 2.x needs a newer JVM than the legacy server.
+    version '1.4.3-1' if legacy_java
     basedir new_resource.basedir
     rundeckuser new_resource.rundeckuser
     rundeckgroup new_resource.rundeckgroup

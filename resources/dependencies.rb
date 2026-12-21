@@ -18,6 +18,8 @@
 
 unified_mode true
 
+property :java_version, String, default: '8'
+
 action :install do
-  temurin_package_install '8'
+  temurin_package_install new_resource.java_version
 end
