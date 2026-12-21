@@ -187,6 +187,7 @@ action :install do
       tempdir: new_resource.tempdir,
       exec_logdir: new_resource.exec_logdir,
       jvm_mem: new_resource.jvm_mem,
+      legacy_java: legacy_java,
       truststore_type: new_resource.truststore_type,
       port: new_resource.port,
       ssl_port: new_resource.ssl_port,
@@ -207,6 +208,7 @@ action :install do
     variables(
       configdir: new_resource.configdir,
       custom_rundeck_config: new_resource.custom_rundeck_config,
+      legacy_java: legacy_java,
       grails_port: new_resource.grails_port,
       grails_server_url: new_resource.grails_server_url,
       log_level: new_resource.log_level,

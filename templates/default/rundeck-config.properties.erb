@@ -20,8 +20,12 @@ dataSource.dialect = org.hibernate.dialect.<%= @rdbms_dialect %>
 dataSource.dbCreate=update
 dataSource.username = <%= @rdbms_user %>
 dataSource.password = <%= @rdbms_password %>
-<% else %>
+<% elsif @legacy_java %>
 dataSource.url = jdbc:h2:file:/var/lib/rundeck/data/rundeckdb;MVCC=true
+<% else %>
+dataSource.dbCreate = none
+dataSource.url = jdbc:h2:file:/var/lib/rundeck/data/rundeckdb;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=MONTH,HOUR,MINUTE,YEAR,SECONDS
+grails.plugin.databasemigration.updateOnStart=true
 <% end %>
 
 rundeck.security.useHMacRequestTokens=false
@@ -38,7 +42,9 @@ grails.serverURL=<%= @grails_server_url%><% unless [80,443].include?(@grails_por
 
 quartz.props.threadPool.threadCount = <%= @quartz_threadPoolCount.to_i %>
 
+<% if @legacy_java %>
 rundeck.log4j.config.file = <%= @configdir %>/log4j.properties
+<% end %>
 
 # Custom config
 <% if @custom_rundeck_config %>

@@ -62,6 +62,9 @@ RDECK_JVM="-Drundeck.jaaslogin=$JAAS_LOGIN \
 #
 RDECK_JVM="$RDECK_JVM $RDECK_JVM_SETTINGS"
 #
+<% unless @legacy_java %>
+RDECK_JVM="$RDECK_JVM -Dlog4j.configurationFile=$RDECK_SERVER_CONFIG/log4j2.properties -Dlogging.config=file:$RDECK_SERVER_CONFIG/log4j2.properties -Drundeck.server.logDir=$RUNDECK_LOGDIR"
+<% end %>
 # Set custom JVM properties
 #
 <% if @custom_jvm_properties %>

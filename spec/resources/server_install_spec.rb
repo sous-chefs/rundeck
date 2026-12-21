@@ -31,6 +31,7 @@ describe 'rundeck_server_install - RedHat' do
     it 'keeps the CLI compatible with Java 8' do
       expect(chef_run.rundeck_dependencies('default').java_version).to eq('8')
       expect(chef_run.rundeck_cli('cli').version).to eq('1.4.3-1')
+      expect(chef_run).to render_file('/etc/rundeck/rundeck-config.properties').with_content('MVCC=true')
     end
 
     context 'with Rundeck 5' do
@@ -43,6 +44,8 @@ describe 'rundeck_server_install - RedHat' do
       it 'uses Java 17 with the current CLI' do
         expect(chef_run.rundeck_dependencies('default').java_version).to eq('17')
         expect(chef_run.rundeck_cli('cli').version).to be_nil
+        expect(chef_run).to render_file('/etc/rundeck/rundeck-config.properties').with_content('NON_KEYWORDS=MONTH')
+        expect(chef_run).to render_file('/etc/rundeck/profile').with_content('log4j2.properties')
       end
     end
 
