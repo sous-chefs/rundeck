@@ -4,6 +4,15 @@ describe service('rundeckd') do
   it { should be_running }
 end
 
+if file('/etc/systemd/system/rundeckd.service').content.to_s.include?('Chef legacy package fallback')
+  describe command('systemctl show -p User -p Group -p WorkingDirectory rundeckd.service') do
+    its('exit_status') { should eq 0 }
+    its('stdout') { should match(/^User=rundeck$/) }
+    its('stdout') { should match(/^Group=rundeck$/) }
+    its('stdout') { should match(%r{^WorkingDirectory=/var/lib/rundeck$}) }
+  end
+end
+
 case os[:family]
 when 'redhat'
   describe yum.repo('rundeck') do

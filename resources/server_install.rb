@@ -329,6 +329,37 @@ action :install do
     end
   end
 
+  # Legacy packages ship a SysV script. Some systemd hosts no longer
+  # generate a unit for it. Use the same profile as the Upstart service.
+  if ::File.directory?('/run/systemd/system')
+    description = 'Rundeck (Chef legacy package fallback)'
+    unit_path = '/etc/systemd/system/rundeckd.service'
+    managed = !::File.symlink?(unit_path) && ::File.file?(unit_path) && ::File.read(unit_path).include?(description)
+    missing = !::File.exist?(unit_path) && !::File.symlink?(unit_path)
+    vendor_unit = %w(/usr/lib /lib).any? { |dir| ::File.file?("#{dir}/systemd/system/rundeckd.service") }
+
+    systemd_unit 'rundeckd.service' do
+      content(
+        Unit: { Description: description, After: 'network.target' },
+        Service: {
+          User: new_resource.rundeckuser,
+          Group: new_resource.rundeckgroup,
+          WorkingDirectory: new_resource.basedir,
+          Environment: "RUNDECK_PROFILE=#{new_resource.configdir}/profile",
+          ExecStart: %q(/bin/bash -c 'source "$$RUNDECK_PROFILE" && exec $$rundeckd'),
+        },
+        Install: { WantedBy: 'multi-user.target' }
+      )
+      if vendor_unit
+        action :delete
+        only_if { managed }
+      else
+        action :create
+        only_if { managed || (missing && shell_out('systemctl show -p LoadState --value rundeckd.service').stdout.strip == 'not-found') }
+      end
+    end
+  end
+
   service 'rundeckd' do
     action [:start, :enable]
     notifies :run, 'ruby_block[wait for rundeckd startup]', :immediately
